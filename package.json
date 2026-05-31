@@ -1,0 +1,17 @@
+{
+  "name": "shieldstack-vaas",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @shieldstack/api\" \"npm run dev -w @shieldstack/web\"",
+    "dev:web": "npm run dev -w @shieldstack/web",
+    "dev:api": "npm run dev -w @shieldstack/api",
+    "build": "npm run build -w @shieldstack/shared && npm run build -w @shieldstack/api && npm run build -w @shieldstack/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
